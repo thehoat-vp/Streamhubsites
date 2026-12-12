@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stream Hub Sites — Discover Websites & Streaming Directory</title>
+  <meta name="description" content="Stream Hub Sites helps you discover useful websites, streaming platforms, anime, manga, and apps across the internet." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="theme-cosmic">
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">S</span>
+        <span class="brand-name">StreamHub<span>Sites</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="#directory">Directory</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="dmca.html">DMCA</a>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <a href="#request-modal" class="btn-pill btn-support" id="openRequestBtn">❤️ Request Site</a>
+      <div class="status-pill">
+        <span class="dot-green"></span>
+        <span id="onlineCount">2,140</span> ONLINE
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Switch Theme">
+        <span class="theme-dot"></span> <span id="themeName">Cosmic</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">✦ WEBSITE DISCOVERY PLATFORM</div>
+      <h1>Discover Websites.<br /><span>Search Smarter.</span></h1>
+      <p>Stream Hub Sites helps you discover useful websites across the internet. Search, explore and refine websites by category to quickly find the tools, resources and streaming platforms you're looking for.</p>
+
+      <div class="social-strip">
+        <a href="#" target="_blank" class="social-chip">💬 <div><small>JOIN</small><strong>Discord</strong></div></a>
+        <a href="#" target="_blank" class="social-chip">✈️ <div><small>CHANNEL</small><strong>Telegram</strong></div></a>
+        <a href="#" target="_blank" class="social-chip">🔴 <div><small>FOLLOW</small><strong>Reddit</strong></div></a>
+        <a href="#request-modal" class="social-chip" id="heroRequestBtn">➕ <div><small>SUBMIT</small><strong>Add Site</strong></div></a>
+      </div>
+    </div>
+
+    <!-- Bento Grid Stats -->
+    <div class="hero-bento">
+      <div class="bento-card">
+        <div class="bento-top">
+          <span class="bento-icon">📈</span>
+          <span class="bento-tag">INDEX</span>
+        </div>
+        <div class="bento-value" id="totalSitesStat">117+</div>
+        <div class="bento-label">TOTAL SITES</div>
+      </div>
+
+      <div class="bento-card featured-bento" onclick="scrollToDirectory('Movies & Shows')">
+        <div class="bento-top">
+          <span class="bento-icon">🎬</span>
+          <span class="bento-tag tag-orange">OPEN ↗</span>
+        </div>
+        <div class="bento-title">Movies & Shows</div>
+        <div class="bento-label">CURATED STREAMING</div>
+      </div>
+
+      <div class="bento-card featured-bento" onclick="scrollToDirectory('Anime')">
+        <div class="bento-top">
+          <span class="bento-icon">⚡</span>
+          <span class="bento-tag tag-cyan">OPEN ↗</span>
+        </div>
+        <div class="bento-title">Anime & Manga</div>
+        <div class="bento-label">SUB & DUB HUBS</div>
+      </div>
+
+      <div class="bento-card">
+        <div class="bento-top">
+          <span class="bento-icon">👥</span>
+          <span class="bento-tag tag-green">● LIVE</span>
+        </div>
+        <div class="bento-value">24/7</div>
+        <div class="bento-label">UPDATED LINKS</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Directory Section -->
+  <main class="directory-wrapper" id="directory">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span>CATEGORIES</span>
+        <span id="categoryCountBadge">7</span>
+      </div>
+      <ul class="category-list" id="categoryList">
+        <!-- Dynamically populated by script.js -->
+      </ul>
+
+      <div class="sidebar-header" style="margin-top: 24px;">
+        <span>JOIN US</span>
+      </div>
+      <ul class="join-list">
+        <li><a href="#" target="_blank">💬 Discord</a></li>
+        <li><a href="#" target="_blank">✈️ Telegram</a></li>
+        <li><a href="#" target="_blank">🔴 Reddit</a></li>
+      </ul>
+    </aside>
+
+    <!-- Right Content Area -->
+    <section class="content-area">
+      <!-- Top Filter & Search Bar -->
+      <div class="toolbar">
+        <div class="active-cat-title">
+          <span class="bar-accent"></span>
+          <h2 id="currentCategoryTitle">All Categories</h2>
+          <span class="count-pill" id="filteredCount">0</span>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search sites, domains, or tags..." />
+          <button id="clearSearch" title="Clear">✕</button>
+        </div>
+      </div>
+
+      <!-- Cards Container -->
+      <div id="directoryContainer">
+        <!-- Dynamically populated by script.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="#directory">Directory</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="dmca.html">DMCA</a>
+      <a href="#" id="footerRequestBtn">Request a Site</a>
+    </div>
+    <p class="footer-disclaimer">
+      © 2026 <strong>Stream Hub Sites</strong> · Curated streaming & web directory. We do not host any media files on our servers.
+    </p>
+    <div class="system-status">
+      <span class="dot-green"></span> Systems Operational
+    </div>
+  </footer>
+
+  <!-- Request a Site Modal -->
+  <div class="modal-overlay" id="requestModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Submit / Request a Site</h3>
+        <button id="closeModalBtn">✕</button>
+      </div>
+      <p>Suggest a useful website or streaming platform to be reviewed and listed on Stream Hub Sites.</p>
+      <form id="requestForm">
+        <label>Website Name</label>
+        <input type="text" id="reqName" placeholder="e.g., CineHub" required />
+        <label>Website URL</label>
+        <input type="url" id="reqUrl" placeholder="https://example.com" required />
+        <label>Category</label>
+        <select id="reqCat">
+          <option>Movies & Shows</option>
+          <option>Anime</option>
+          <option>Manga</option>
+          <option>Live TV & Sports</option>
+          <option>Paid</option>
+          <option>Apps</option>
+          <option>Games</option>
+        </select>
+        <button type="submit" class="btn-submit">Submit Recommendation</button>
+      </form>
+      <div id="reqSuccess" class="req-success" style="display:none;">
+        ✅ Thank you! Your site suggestion has been recorded for review.
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button id="backToTop" title="Back to Top">↑</button>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
